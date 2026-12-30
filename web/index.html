@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DLQ Triage Agent (TypeScript demo)</title>
+  <meta name="description" content="An AI agent triages failed messages from a simulated dead-letter queue. A human approves risky actions.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <h1>DLQ Triage Agent</h1>
+    <p class="intro">
+      When a system fails to process a message, the message lands in a "dead-letter queue" to wait for a person.
+      This demo plays that out with a fictional broadcaster, Acme TV, and 12 failed TV-schedule messages.
+      An agent works out why each one failed, checks its guess with small tools, and proposes what to do next.
+      Nothing that changes the queue happens until you approve it.
+    </p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="mode-h">
+      <h2 id="mode-h">1. Choose a classifier and run</h2>
+      <fieldset class="modes">
+        <legend class="visually-hidden">Classifier</legend>
+        <label><input type="radio" name="mode" value="offline" checked> Offline demo (default)</label>
+        <label><input type="radio" name="mode" value="claude" id="mode-claude"> Claude (live)</label>
+      </fieldset>
+      <p id="mode-note" class="muted"></p>
+      <p id="badge" class="badge" role="status"></p>
+      <button id="run" type="button" class="primary">Run triage</button>
+      <p id="status" class="muted" aria-live="polite"></p>
+    </section>
+    <section id="proposals-section" aria-labelledby="prop-h" hidden>
+      <h2 id="prop-h">2. Review the proposals</h2>
+      <p class="muted">Approve or reject each risky action. Anything left undecided is treated as not approved.</p>
+      <div id="cards" class="cards"></div>
+      <button id="apply" type="button" class="primary">Apply approved actions</button>
+    </section>
+    <section id="results-section" aria-labelledby="res-h" hidden>
+      <h2 id="res-h">3. Results</h2>
+      <div id="results" aria-live="polite"></div>
+      <h3>Report</h3>
+      <div class="row">
+        <button id="copy" type="button">Copy report</button>
+        <button id="download" type="button">Download .md</button>
+      </div>
+      <pre id="report" tabindex="0"></pre>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ibrahim56201/dlq-triage-agent-ts">Source on GitHub</a>
+    <span>Demo on synthetic data. Not a production system.</span>
+  </footer>
+</body>
+</html>

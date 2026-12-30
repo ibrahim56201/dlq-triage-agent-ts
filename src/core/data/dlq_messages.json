@@ -1,0 +1,81 @@
+{
+  "queue": "acme-tv-epg-ingest-dlq",
+  "ingested_keys": [
+    "P-1009|2026-06-03T21:00:00"
+  ],
+  "messages": [
+    {
+      "messageId": "msg-001",
+      "receiveCount": 3,
+      "errorMessage": "SyntaxError: Unexpected end of JSON input",
+      "body": "{\"programmeId\": \"P-1001\", \"channel\": \"acme-one\", \"title\": \"Morning Brew\", \"startTi"
+    },
+    {
+      "messageId": "msg-002",
+      "receiveCount": 3,
+      "errorMessage": "SyntaxError: Expected double-quoted property name in JSON at position 66",
+      "body": "{\"programmeId\": \"P-1002\", \"channel\": \"acme-one\", \"title\": \"Quiz Night\",}"
+    },
+    {
+      "messageId": "msg-003",
+      "receiveCount": 3,
+      "errorMessage": "ValidationError: 'channel' is a required property",
+      "body": "{\"programmeId\": \"P-1003\", \"title\": \"Cooking Live\", \"startTime\": \"2026-06-01T20:00:00\", \"endTime\": \"2026-06-01T21:00:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-004",
+      "receiveCount": 3,
+      "errorMessage": "ValidationError: 'startTime' is a required property",
+      "body": "{\"programmeId\": \"P-1004\", \"channel\": \"acme-one\", \"title\": \"Late Film\", \"endTime\": \"2026-06-01T23:30:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-005",
+      "receiveCount": 3,
+      "errorMessage": "ValueError: invalid datetime 2026-03-29T01:30:00 for zone Europe/London (nonexistent local time)",
+      "body": "{\"programmeId\": \"P-1005\", \"channel\": \"acme-one\", \"title\": \"Night Owls\", \"startTime\": \"2026-03-29T01:30:00\", \"endTime\": \"2026-03-29T02:30:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-006",
+      "receiveCount": 3,
+      "errorMessage": "ValueError: ambiguous datetime 2026-10-25T01:30:00 for zone Europe/London",
+      "body": "{\"programmeId\": \"P-1006\", \"channel\": \"acme-one\", \"title\": \"Midnight Jazz\", \"startTime\": \"2026-10-25T01:30:00\", \"endTime\": \"2026-10-25T02:30:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-007",
+      "receiveCount": 3,
+      "errorMessage": "Task timed out after 30.03 seconds (downstream schedule-api)",
+      "body": "{\"programmeId\": \"P-1007\", \"channel\": \"acme-one\", \"title\": \"Evening News\", \"startTime\": \"2026-06-02T18:00:00\", \"endTime\": \"2026-06-02T18:30:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-008",
+      "receiveCount": 3,
+      "errorMessage": "ProvisionedThroughputExceededException: throttling, rate exceeded",
+      "body": "{\"programmeId\": \"P-1008\", \"channel\": \"acme-two\", \"title\": \"Soap Hour\", \"startTime\": \"2026-06-02T19:00:00\", \"endTime\": \"2026-06-02T20:00:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-009",
+      "receiveCount": 3,
+      "errorMessage": "ConditionalCheckFailedException: duplicate programme already ingested",
+      "body": "{\"programmeId\": \"P-1009\", \"channel\": \"acme-one\", \"title\": \"Drama Special\", \"startTime\": \"2026-06-03T21:00:00\", \"endTime\": \"2026-06-03T22:00:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-010",
+      "receiveCount": 3,
+      "errorMessage": "ConditionalCheckFailedException: duplicate programme already ingested",
+      "body": "{\"programmeId\": \"P-1010\", \"channel\": \"acme-one\", \"title\": \"Panel Show\", \"startTime\": \"2026-06-03T22:00:00\", \"endTime\": \"2026-06-03T22:30:00\", \"timezone\": \"Europe/London\"}"
+    },
+    {
+      "messageId": "msg-011",
+      "receiveCount": 5,
+      "errorMessage": "Message exceeds maximum size",
+      "body": "{\"programmeId\": \"P-1011\", \"channel\": \"acme-one\", \"title\": \"Box Set Marathon\", \"notes\": \"<truncated, 412 KB of embedded base64 artwork>\"}",
+      "sizeBytes": 412000
+    },
+    {
+      "messageId": "msg-012",
+      "receiveCount": 3,
+      "errorMessage": "TypeError: Cannot read properties of undefined (reading 'region')",
+      "body": "{\"programmeId\": \"P-1012\", \"channel\": \"acme-three\", \"title\": \"Wildlife\", \"startTime\": \"2026-06-04T20:00:00\", \"endTime\": \"2026-06-04T21:00:00\", \"timezone\": \"Europe/London\"}"
+    }
+  ]
+}
