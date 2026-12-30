@@ -6,7 +6,7 @@ It is a TypeScript port of my Python [DLQ Triage Agent](https://github.com/ibrah
 
 ## Try it
 
-Live demo: <add Netlify URL after deploy>
+Live demo: **https://dlq-triage-agent.netlify.app/**
 
 The page has two modes. **Offline demo** (default) uses a rule-based classifier, labelled on screen as "Simulated classifier: rule-based, not an LLM". **Claude (live)** uses a real model and is only enabled when the server has an API key.
 
